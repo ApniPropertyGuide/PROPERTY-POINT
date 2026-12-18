@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Property Point</title>
+<meta name="description" content="Property Point: rooms, flats and shops for rent in Narela, Delhi. Browse listings and contact the owner on WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Dancing+Script:wght@600;700&family=Open+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<section id="auth" class="card auth">
+  <div class="brand"><img src="logo.webp" alt="Property Point logo"><span class="wm">Property Point</span></div>
+  <p class="muted" style="margin:6px 0 0">Rooms, flats and shops for rent in Narela, Delhi.</p>
+  <h3 id="atitle" style="margin:16px 0 0"></h3>
+  <div id="s1">
+    <button id="google" style="width:100%;margin-top:14px">Continue with Google</button>
+    <p class="muted" style="margin:10px 0 0">New customers are asked for their name and mobile number once.</p>
+  </div>
+  <div id="s3" hidden>
+    <p class="muted">Almost done. Tell us how to reach you.</p>
+    <label for="nm">Your full name</label><input id="nm" maxlength="60" autocomplete="name">
+    <label for="ph">Mobile number</label><input id="ph" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit number">
+    <button id="saveName" style="width:100%;margin-top:14px">Create account</button>
+  </div>
+  <div id="msg" class="msg" role="status"></div>
+  </section>
+
+<main id="main" hidden>
+  <header class="top">
+    <div class="brand"><img src="logo.webp" alt="Property Point logo"><span class="wm">Property Point</span></div>
+    <div class="who"><span id="who" class="muted"></span><span id="role" class="pill"></span><button class="ghost" id="out" style="padding:8px 12px">Logout</button></div>
+  </header>
+  <div id="ownerPanel" hidden>
+    <details class="card panel" id="addBox">
+      <summary id="addSum">➕ Add a property</summary>
+      <div class="row2">
+        <div><label for="fTitle">Title</label><input id="fTitle" maxlength="80"></div>
+        <div><label for="fType">Type</label><select id="fType"></select></div>
+        <div><label for="fArea">Area / Sector</label><input id="fArea" maxlength="60" placeholder="e.g. Sector A-5, Narela"></div>
+        <div><label for="fRent">Rent per month (₹)</label><input id="fRent" inputmode="numeric" maxlength="7"></div>
+        <div><label for="fDep">Security deposit (₹, optional)</label><input id="fDep" inputmode="numeric" maxlength="7"></div>
+        <div><label for="fFor">Suitable for</label><select id="fFor"><option>Anyone</option><option>Family</option><option>Bachelors</option><option>Students</option><option>Business</option></select></div>
+      </div>
+      <label for="fDesc">Details</label><textarea id="fDesc" maxlength="400"></textarea>
+      <label for="fMedia">Photos &amp; videos (up to 6, max 25 MB each; new files replace old ones when editing)</label>
+      <input id="fMedia" type="file" accept="image/*,video/*" multiple>
+      <button id="add" style="margin-top:12px">List property</button><button id="cancelEdit" class="ghost" hidden style="margin-top:12px;margin-left:8px">Cancel</button>
+      <span id="addMsg" class="msg"></span>
+    </details>
+    <details class="card panel"><summary id="custSum">👥 Registered customers</summary><div id="custList"></div></details>
+  </div>
+  <div class="bar">
+    <select id="ft" aria-label="Filter by type"></select>
+    <input id="q" placeholder="Search area or title" aria-label="Search">
+    <input id="mx" inputmode="numeric" maxlength="7" placeholder="Max rent ₹" aria-label="Maximum rent">
+    <select id="so" aria-label="Sort"><option value="new">Newest first</option><option value="low">Rent: low to high</option><option value="high">Rent: high to low</option></select>
+  </div>
+  <div id="list" class="grid"></div>
+</main>
+</div>
+<script type="module" src="app.js?v=4"></script>
+</body>
+</html>
